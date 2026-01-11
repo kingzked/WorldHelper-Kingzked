@@ -1,0 +1,274 @@
+--[[
+  ███████╗██╗  ██╗███████╗██████╗ 
+  ╚══███╔╝██║ ██╔╝██╔════╝██╔══██╗
+    ███╔╝ █████╔╝ █████╗  ██║  ██║
+   ███╔╝  ██╔═██╗ ██╔══╝  ██║  ██║
+  ███████╗██║  ██╗███████╗██████╔╝
+  ╚══════╝╚═╝  ╚═╝╚══════╝╚═════╝
+  
+  -- WORLD HELPER BY ZKED --
+  -- VERSION: 1 (PROTECTED) --
+]]
+
+local _0x5A2F = {
+    ["\100\98"] = {
+        "https://raw.githubusercontent.com/dwyl/english-words/master/words_alpha.txt",
+        "https://raw.githubusercontent.com/first20hours/google-10000-english/master/google-10000-english-no-swears.txt"
+    },
+    ["\107\101\121"] = game:GetService("\86\105\114\116\117\97\108\73\110\112\117\116\77\97\110\97\103\101\114"),
+    ["\112\108\114"] = game.Players.LocalPlayer
+}
+
+local _0xBD82 = {}
+local _0xCC91 = {} 
+local _0xLP = "___"
+local _0xMZ = false
+local _0xTY = false 
+
+-- [ENCODED ENGINE START]
+local _0xGUI = Instance.new("\83\99\114\101\101\110\71\117\105", game:GetService("\67\111\114\101\71\117\105"))
+_0xGUI.Name = "\87\72\75\95\122\107\101\100"
+
+local _0xLOAD = Instance.new("\70\114\97\109\101", _0xGUI)
+_0xLOAD.Size = UDim2.new(0, 300, 0, 100)
+_0xLOAD.Position = UDim2.new(0.5, -150, 0.5, -40)
+_0xLOAD.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+Instance.new("\85\73\67\111\114\110\101\114", _0xLOAD)
+
+local _0xLT = Instance.new("\84\101\120\116\76\97\98\101\108", _0xLOAD)
+_0xLT.Size = UDim2.new(1, 0, 0, 40)
+_0xLT.Text = "\76\79\65\68\73\78\71\32\91\122\107\101\100\93"
+_0xLT.TextColor3 = Color3.fromRGB(255, 215, 0)
+_0xLT.Font = Enum.Font.GothamBold
+_0xLT.TextSize = 14
+_0xLT.BackgroundTransparency = 1
+
+local _0xUP
+
+task.spawn(function()
+    for _, _0xURL in ipairs(_0x5A2F["\100\98"]) do
+        local _0xS, _0xR = pcall(function() return game:HttpGet(_0xURL) end)
+        if _0xS then
+            for _0xW in _0xR:gmatch("[^\r\n]+") do
+                local _0xC = _0xW:lower():gsub("%s+", "")
+                if #_0xC > 1 and _0xC:match("^%a+$") and not _0xCC91[_0xC] then
+                    local _0xF = _0xC:sub(1,1)
+                    if not _0xBD82[_0xF] then _0xBD82[_0xF] = {} end
+                    table.insert(_0xBD82[_0xF], _0xC)
+                    _0xCC91[_0xC] = true 
+                end
+            end
+        end
+    end
+    _0xLOAD:Destroy()
+    if _0xGUI:FindFirstChild("\77\97\105\110") then 
+        _0xGUI.Main.Visible = true 
+        _0xUP("a")
+    end
+end)
+
+-- [UI CONSTRUCTION]
+local _0xM = Instance.new("\70\114\97\109\101", _0xGUI)
+_0xM.Name = "\77\97\105\110"
+_0xM.Size = UDim2.new(0, 320, 0, 500)
+_0xM.Position = UDim2.new(0.01, 0, 0.15, 0)
+_0xM.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
+_0xM.Active = true
+_0xM.Draggable = true
+_0xM.Visible = false 
+Instance.new("\85\73\67\111\114\110\101\114", _0xM).CornerRadius = UDim.new(0, 16)
+
+local _0xS = Instance.new("\85\73\83\116\114\111\107\101", _0xM)
+_0xS.Thickness = 2.5
+task.spawn(function()
+    local _0xH = 0
+    while task.wait() do
+        _0xH = _0xH + 0.01
+        _0xS.Color = Color3.fromHSV(math.abs(math.sin(_0xH)), 0.8, 1)
+    end
+end)
+
+local _0xT = Instance.new("\70\114\97\109\101", _0xM)
+_0xT.Size = UDim2.new(1, 0, 0, 60)
+_0xT.BackgroundColor3 = Color3.fromRGB(8, 8, 18)
+Instance.new("\85\73\67\111\114\110\101\114", _0xT).CornerRadius = UDim.new(0, 16)
+
+local _0xL = Instance.new("\84\101\120\116\76\97\98\101\108", _0xT)
+_0xL.Size = UDim2.new(1, -70, 1, 0)
+_0xL.Position = UDim2.new(0, 15, 0, 0)
+_0xL.BackgroundTransparency = 1
+_0xL.RichText = true
+_0xL.Text = "World<font color='#A020F0'>Helper</font> <font color='#FFD700'>Kingzked👑</font>"
+_0xL.TextColor3 = Color3.fromRGB(255, 255, 255)
+_0xL.Font = Enum.Font.GothamBlack
+_0xL.TextSize = 19
+_0xL.TextXAlignment = Enum.TextXAlignment.Left
+
+local _0xST = Instance.new("\70\114\97\109\101", _0xM)
+_0xST.Size = UDim2.new(1, -20, 0, 30)
+_0xST.Position = UDim2.new(0, 10, 0, 70)
+_0xST.BackgroundTransparency = 1
+
+local _0xDT = Instance.new("\70\114\97\109\101", _0xST)
+_0xDT.Size = UDim2.new(0, 8, 0, 8)
+_0xDT.Position = UDim2.new(0, 5, 0.5, -4)
+Instance.new("\85\73\67\111\114\110\101\114", _0xDT).CornerRadius = UDim.new(1, 0)
+
+local _0xTX = Instance.new("\84\101\120\116\76\97\98\101\108", _0xST)
+_0xTX.Size = UDim2.new(1, -25, 1, 0)
+_0xTX.Position = UDim2.new(0, 20, 0, 0)
+_0xTX.BackgroundTransparency = 1
+_0xTX.Text = "\87\97\105\116\105\110\103\46\46\46"
+_0xTX.Font = Enum.Font.GothamSemibold
+_0xTX.TextSize = 14
+_0xTX.TextXAlignment = Enum.TextXAlignment.Left
+
+local _0xTB = Instance.new("\84\101\120\116\66\111\120", _0xM)
+_0xTB.Size = UDim2.new(1, -20, 0, 50)
+_0xTB.Position = UDim2.new(0, 10, 0, 105)
+_0xTB.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
+_0xTB.Text = ""
+_0xTB.TextColor3 = Color3.fromRGB(255, 255, 255)
+_0xTB.Font = Enum.Font.GothamSemibold
+_0xTB.TextSize = 20
+Instance.new("\85\73\67\111\114\110\101\114", _0xTB).CornerRadius = UDim.new(0, 10)
+
+local _0xLS = Instance.new("\83\99\114\111\108\108\105\110\103\70\114\97\109\101", _0xM)
+_0xLS.Size = UDim2.new(1, -20, 1, -170)
+_0xLS.Position = UDim2.new(0, 10, 0, 165)
+_0xLS.BackgroundTransparency = 1
+_0xLS.ScrollBarThickness = 4
+_0xLS.AutomaticCanvasSize = Enum.AutomaticSize.Y
+Instance.new("\85\73\76\105\115\116\76\97\121\111\117\116", _0xLS).Padding = UDim.new(0, 6)
+
+-- [LOGIC PROTECTED]
+local function _0xSTS(_0xMD, _0xTD)
+    if _0xTY and _0xMD ~= "completed" then
+        _0xDT.BackgroundColor3 = Color3.fromRGB(160, 32, 240)
+        _0xTX.Text = "Typing..."
+        return
+    end
+    if _0xMD == "waiting" then
+        _0xDT.BackgroundColor3 = Color3.fromRGB(200, 200, 200)
+        _0xTX.Text = "Waiting..."
+    elseif _0xMD == "input" then
+        _0xDT.BackgroundColor3 = Color3.fromRGB(255, 215, 0)
+        _0xTX.Text = "Input: " .. (_0xTD or "")
+    elseif _0xMD == "completed" then
+        _0xDT.BackgroundColor3 = Color3.fromRGB(0, 255, 180)
+        _0xTX.Text = "Completed: " .. (_0xTD or "") .. " ✓"
+    end
+    _0xTX.TextColor3 = _0xDT.BackgroundColor3
+end
+
+local function _0xGP()
+    local _0xIG = _0x5A2F["\112\108\114"].PlayerGui:FindFirstChild("\73\110\71\97\109\101")
+    local _0xCN = _0xIG and _0xIG:FindFirstChild("\70\114\97\109\101") and _0xIG.Frame:FindFirstChild("\67\117\114\114\101\110\116\87\111\114\100")
+    if not _0xCN then return "" end
+    local _0xLTR = {}
+    for _, _0xV in ipairs(_0xCN:GetChildren()) do
+        if _0xV:IsA("\71\117\105\79\98\106\101\99\116") and _0xV.Visible then
+            local _0xLB = _0xV:FindFirstChild("\76\101\116\116\101\114")
+            if _0xLB and _0xLB.TextTransparency < 1 then 
+                table.insert(_0xLTR, {t = _0xLB.Text, x = _0xV.AbsolutePosition.X}) 
+            end
+        end
+    end
+    table.sort(_0xLTR, function(a,b) return a.x < b.x end)
+    local _0xRES = ""
+    for _, _0xV in ipairs(_0xLTR) do _0xRES = _0xRES .. _0xV.t end
+    return _0xRES
+end
+
+_0xUP = function(_0xP)
+    _0xLS:ClearAllChildren()
+    Instance.new("\85\73\76\105\115\116\76\97\121\111\117\116", _0xLS).Padding = UDim.new(0, 6)
+    local _0xCP = _0xP:lower():gsub("%s+", "")
+    if _0xCP == "" then _0xCP = "a" end
+    local _0xSRC = _0xBD82[_0xCP:sub(1,1)]
+    if not _0xSRC then return end
+    local _0xMT = {}
+    for _, _0xW in ipairs(_0xSRC) do
+        if _0xW:sub(1, #_0xCP) == _0xCP then table.insert(_0xMT, _0xW) end
+    end
+    for i = #_0xMT, 2, -1 do
+        local j = math.random(i)
+        _0xMT[i], _0xMT[j] = _0xMT[j], _0xMT[i]
+    end
+    for i = 1, math.min(#_0xMT, 40) do
+        local _0xWD = _0xMT[i]
+        local _0xB = Instance.new("\84\101\120\116\66\117\116\116\111\110", _0xLS)
+        _0xB.Size = UDim2.new(1, -10, 0, 42)
+        _0xB.BackgroundColor3 = Color3.fromRGB(45, 45, 60)
+        _0xB.Text = "  " .. _0xWD
+        _0xB.TextColor3 = Color3.fromRGB(255, 255, 255)
+        _0xB.Font = Enum.Font.GothamBold
+        _0xB.TextSize = 18
+        _0xB.TextXAlignment = Enum.TextXAlignment.Left
+        Instance.new("\85\73\67\111\114\110\101\114", _0xB).CornerRadius = UDim.new(0, 8)
+        _0xB.MouseButton1Click:Connect(function()
+            if _0xTY then return end
+            _0xTY = true
+            task.spawn(function()
+                local _0xCUR = _0xGP():lower()
+                local _0xSUF = _0xWD:sub(#_0xCUR + 1)
+                for _0xI = 1, #_0xSUF do
+                    local _0xK = Enum.KeyCode[_0xSUF:sub(_0xI,_0xI):upper()]
+                    if _0xK then
+                        _0x5A2F["\107\101\121"]:SendKeyEvent(true, _0xK, false, game)
+                        task.wait(math.random(4, 7) / 100)
+                        _0x5A2F["\107\101\121"]:SendKeyEvent(false, _0xK, false, game)
+                        task.wait(math.random(3, 5) / 100)
+                    end
+                end
+                task.wait(0.1)
+                _0x5A2F["\107\101\121"]:SendKeyEvent(true, Enum.KeyCode.Return, false, game)
+                task.wait(0.02)
+                _0x5A2F["\107\101\121"]:SendKeyEvent(false, Enum.KeyCode.Return, false, game)
+                _0xTY = false
+            end)
+        end)
+    end
+end
+
+-- [LOOP ENGINE]
+task.spawn(function()
+    while task.wait(0.3) do
+        local _0xP = _0xGP()
+        if _0xP ~= _0xLP then
+            _0xLP = _0xP
+            if not _0xTB:IsFocused() then
+                _0xTB.Text = _0xP
+                _0xUP(_0xP == "" and "a" or _0xP)
+            end
+        end
+        if _0xP == "" then _0xSTS("waiting")
+        elseif _0xCC91[_0xP:lower()] then _0xSTS("completed", _0xP)
+        else _0xSTS("input", _0xP) end
+    end
+end)
+
+-- [WINDOW CONTROL]
+local _0xBT1 = Instance.new("\84\101\120\116\66\117\116\116\111\110", _0xT)
+_0xBT1.Size = UDim2.new(0, 30, 0, 30)
+_0xBT1.Position = UDim2.new(1, -70, 0, 15)
+_0xBT1.Text = "-"
+_0xBT1.TextColor3 = Color3.fromRGB(255, 255, 255)
+_0xBT1.BackgroundTransparency = 1
+_0xBT1.TextSize = 25
+_0xBT1.MouseButton1Click:Connect(function()
+    _0xMZ = not _0xMZ
+    _0xM.Size = _0xMZ and UDim2.new(0, 320, 0, 60) or UDim2.new(0, 320, 0, 500)
+    _0xLS.Visible = not _0xMZ
+    _0xTB.Visible = not _0xMZ
+    _0xST.Visible = not _0xMZ
+    _0xBT1.Text = _0xMZ and "+" or "-"
+end)
+
+local _0xBT2 = Instance.new("\84\101\120\116\66\117\116\116\111\110", _0xT)
+_0xBT2.Size = UDim2.new(0, 30, 0, 30)
+_0xBT2.Position = UDim2.new(1, -35, 0, 15)
+_0xBT2.Text = "X"
+_0xBT2.TextColor3 = Color3.fromRGB(255, 100, 100)
+_0xBT2.BackgroundTransparency = 1
+_0xBT2.MouseButton1Click:Connect(function() _0xGUI:Destroy() end)
